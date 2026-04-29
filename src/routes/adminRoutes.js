@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { getDashboardStats, getRevenueChart, getCategoryStats, getTopProducts, getAllUsers, updateUserStatus, getInventoryReport } from '../controllers/adminController.js';
+import { protect, adminOnly } from '../middleware/auth.js';
+const router = Router();
+router.use(protect, adminOnly);
+router.get('/dashboard', getDashboardStats);
+router.get('/revenue-chart', getRevenueChart);
+router.get('/category-stats', getCategoryStats);
+router.get('/top-products', getTopProducts);
+router.get('/users', getAllUsers);
+router.put('/users/:id', updateUserStatus);
+router.get('/inventory', getInventoryReport);
+export default router;
